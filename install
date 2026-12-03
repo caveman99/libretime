@@ -635,6 +635,14 @@ install_service "libretime-worker.service" "$SCRIPT_DIR/api/install/systemd/libr
 info "creating libretime-worker working directory"
 mkdir_and_chown "$LIBRETIME_USER" "$WORKING_DIR/worker"
 
+info "deploying libretime-api logrotate config"
+template_file cp_if_different \
+  "$SCRIPT_DIR/api/install/logrotate/libretime-api.conf" \
+  "/etc/logrotate.d/libretime-api" \
+  sed \
+    -e "s|@@LOG_DIR@@|${LOG_DIR}|g" \
+    -e "s|@@USER@@|${LIBRETIME_USER}|g"
+
 # Install Playout
 ########################################################################################
 
