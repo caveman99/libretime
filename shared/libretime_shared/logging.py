@@ -26,7 +26,9 @@ def setup_logger(
 
     if filepath is not None:
         if rotate:
-            handlers.append(TimedRotatingFileHandler(filepath, when="midnight"))
+            handlers.append(
+                TimedRotatingFileHandler(filepath, when="midnight", backupCount=14)
+            )
         else:
             handlers.append(logging.FileHandler(filepath))
 
