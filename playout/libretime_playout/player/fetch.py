@@ -286,8 +286,13 @@ class PypoFetch(Thread):
     # push metadata to TuneIn. We have to do this because TuneIn turns
     # off metadata if it does not receive a request every 5 minutes.
     def update_metadata_on_tunein(self):
-        self.legacy_client.update_metadata_on_tunein()
-        Timer(120, self.update_metadata_on_tunein).start()
+        try:
+            self.legacy_client.update_metadata_on_tunein()
+        except RequestException:
+            pass  # logged by the client
+        finally:
+            # Always reschedule: this request also drives the legacy task manager.
+            Timer(120, self.update_metadata_on_tunein).start()
 
     def main(self):
         # Make sure all Liquidsoap queues are empty. This is important in the

@@ -1,5 +1,7 @@
 from queue import Queue
-from unittest.mock import MagicMock, call
+from unittest.mock import MagicMock, call, patch
+
+from requests import RequestException
 
 from libretime_playout.config import Config
 from libretime_playout.liquidsoap.client import LiquidsoapClientError
@@ -67,3 +69,14 @@ def test_set_bootstrap_variables_liquidsoap_unavailable(config: Config):
 
     liquidsoap.liq_client.source_switch_status.assert_not_called()
     liquidsoap.clear_queue_tracker.assert_called_once()
+
+
+def test_update_metadata_on_tunein_reschedules_after_error(config: Config):
+    fetch = make_fetch(config, MagicMock())
+    fetch.legacy_client.update_metadata_on_tunein.side_effect = RequestException()
+
+    with patch("libretime_playout.player.fetch.Timer") as timer:
+        fetch.update_metadata_on_tunein()
+
+    timer.assert_called_once_with(120, fetch.update_metadata_on_tunein)
+    timer.return_value.start.assert_called_once()
