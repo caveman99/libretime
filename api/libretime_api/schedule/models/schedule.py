@@ -80,13 +80,14 @@ class Schedule(models.Model):
 
         - When the schedule starts before the end of the show instance
         and ends after the show instance ends,
-        return timedelta between schedule starts and show instance ends.
+        return the cue in plus the timedelta between schedule starts and show
+        instance ends, as the cue out is a position in the file.
 
         - When the schedule starts after the end of the show instance,
         return the stored cue_out even if the schedule WILL NOT BE PLAYED.
         """
         if self.starts_at < self.instance.ends_at < self.ends_at:
-            return self.instance.ends_at - self.starts_at
+            return self.cue_in + (self.instance.ends_at - self.starts_at)
         return self.cue_out
 
     def get_ends_at(self):

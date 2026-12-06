@@ -36,7 +36,7 @@ class TestSchedule(TestCase):
         # Mixed overlapping schedule datetimes (only ends is overlapping):
         item_2_starts = datetime(year=2021, month=10, day=2, hour=1, minute=55)
         item_2 = self.create_schedule(item_2_starts)
-        self.assertEqual(item_2.get_cue_out(), timedelta(minutes=5))
+        self.assertEqual(item_2.get_cue_out(), self.cue_in + timedelta(minutes=5))
         self.assertEqual(item_2.get_ends_at(), self.show_instance.ends_at)
 
         # Fully overlapping schedule datetimes (starts and ends are overlapping):
