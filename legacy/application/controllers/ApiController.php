@@ -600,6 +600,13 @@ class ApiController extends Zend_Controller_Action
                 throw new ZendActionHttpException($this, 400, 'ERROR: No ID was given.');
             }
 
+            // RecallById would turn "meta_1a2b" into 0 and "12ab" into 12.
+            if (!ctype_digit((string) $trackid)) {
+                $this->jsonError(404, 'Track not found');
+
+                return;
+            }
+
             $fp = Config::getStoragePath();
 
             // $this->view->type = $type;
