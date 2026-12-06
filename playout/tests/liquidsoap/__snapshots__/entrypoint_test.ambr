@@ -22,9 +22,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -63,9 +63,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   settings.harbor.ssl.certificate.set("/fake/ssl.cert")
   settings.harbor.ssl.private_key.set("/fake/ssl.key")
@@ -107,9 +107,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -174,9 +174,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -236,9 +236,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -324,9 +324,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -376,9 +376,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
@@ -429,9 +429,9 @@
   
   settings.harbor.bind_addrs.set(["0.0.0.0"])
   
-  # TagLib reads the whole file to resolve mp4 metadata, which delays the start of long
-  # files by seconds. The other decoders still read the same tags.
-  settings.request.metadata_decoders.set(list.filter(fun (d) -> d != "taglib", settings.request.metadata_decoders()))
+  # TagLib and the native mp4 parser take seconds to read the metadata of long mp4 files
+  # while the stream is running, which delays their start. FFmpeg reads the same tags.
+  settings.request.metadata_decoders.set(list.filter(fun (d) -> not list.mem(d, ["taglib", "mp4"]), settings.request.metadata_decoders()))
   
   station_name = interactive.string("station_name", "LibreTime")
   
